@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>react-query</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom checkbox styling */
+        .custom-checkbox {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+        
+        .custom-checkbox:checked {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+        
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Task item hover effect */
+        .task-item:hover {
+            background-color: #f8fafc;
+        }
+        
+        /* Task item border colors */
+        .task-item {
+            border-left-width: 4px;
+        }
+        
+        .task-item.active {
+            border-left-color: #3498db;
+        }
+        
+        .task-item.completed {
+            border-left-color: #10b981;
+        }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800 min-h-screen p-4 md:p-8">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
