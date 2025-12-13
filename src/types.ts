@@ -1,6 +1,5 @@
 export type Todo = {
-  id: number;
-  body: string;
+  id: string;
   title: string;
-  userId: number;
+  isActive: boolean;
 }

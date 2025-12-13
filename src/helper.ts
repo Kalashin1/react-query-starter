@@ -2,20 +2,43 @@ import type { Todo } from "./types";
 
 export const getTodos = async () => {
   const res = await fetch(
-    "https://jsonplaceholder.typicode.com/posts?userId=1"
+    "http://localhost:3000/todos"
   );
 
   return await res.json() as Todo[]
 };
 
-export const createTodos = async (title: string) => {
-  const res = await fetch("https://jsonplaceholder.typicode.com/posts", {
+export const createTodos = async ({title, id}: Pick<Todo, "id"|"title">) => {
+  const res = await fetch("http://localhost:3000/todos", {
     body: JSON.stringify({
       title,
-      body: 'Lorem ipsum dolor sit amet',
-      userId: 1
-    })
+      id,
+      isActive: true
+    }),
+    method: "POST",
+    headers: {"Content-Type": "application/json"}
   });
 
-  return await res.json()
+  if (res.ok)
+    return await res.json()
+  else 
+    throw Error("Error creating todos");
+}
+
+export const deleteTodos = async (id: string) => {
+  const res = await fetch(`http://localhost:3000/todos/${id}`, {
+    method: "DELETE"
+  })
+
+  if (res.ok) return res.json()
+}
+
+export const updateStatus = async (id: string) =>{
+  const res = await fetch(`http://localhost:3000/todos/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ isActive: false }),
+    headers: {'Content-Type': 'application/json'}
+  })
+
+  if (res.ok) return await res.json()
 }
